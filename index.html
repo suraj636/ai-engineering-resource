@@ -289,7 +289,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--oran
 @media (prefers-reduced-motion:reduce){#content{scroll-behavior:auto}#content.chapter-enter{animation:none}}
 
 /* ---------- home: course picker ---------- */
-#homeView{display:none;max-width:1720px;margin:0 auto;padding:20px}
+#homeView{display:none;width:100%;max-width:1720px;margin:0 auto;padding:20px}
 body.home-mode #homeView{display:block}
 body.home-mode main.layout{display:none}
 .home-title{font-family:"Archivo Black","Archivo",sans-serif;font-size:clamp(30px,5vw,54px);line-height:1;margin:8px 0 8px}
@@ -560,12 +560,6 @@ main.layout>*{min-width:0}
 </header>
 
 <section id="homeView" aria-label="Choose a course">
-  <div class="panel home-hero">
-    <div class="kicker">00 · Start here</div>
-    <h2 class="home-title">PICK A COURSE</h2>
-    <p class="home-sub">Choose a course, then go deeper chapter by chapter. Every chapter has simple explanations, diagrams, official images, code, and interview traps.</p>
-    <button class="actbtn primary train-cta" id="homeTrainBtn" type="button">🏋 START RECALL TRAINING <span class="arr">→</span></button>
-  </div>
   <div class="course-grid" id="courseGrid"></div>
 </section>
 
