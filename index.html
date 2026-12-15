@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>AI Engineering Notes Lab — Read · Revise · Recap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF4A1C'/%3E%3Cstop offset='.5' stop-color='%23FFC400'/%3E%3Cstop offset='1' stop-color='%23A8E10C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2316130F'/%3E%3Cpath d='M32 32c5-9 15-13 21-7 5 5 2 15-5 19-6 3-13-1-16-12zm0 0c-5 9-15 13-21 7-5-5-2-15 5-19 6-3 13 1 16 12z' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Interactive, chapter-by-chapter revision lab for all Hugging Face course notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF5E9; --card:#FFFDF6; --ink:#16130F; --orange:#FF4A1C; --orange-d:#E23A0E;
+  --lime:#A8E10C; --lime-d:#7FB800; --yellow:#FFC400; --violet:#6C5CE7; --muted:#6B6257;
+  --shadow:6px 6px 0 var(--ink); --shadow-sm:4px 4px 0 var(--ink);
+  --content-font:17px; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:radial-gradient(rgba(22,19,15,.10) 1.2px, transparent 1.3px);
+  background-size:22px 22px;
+}
+::selection{background:var(--orange);color:#fff}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper);border-radius:8px}
+button{font-family:inherit;cursor:pointer}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+
+/* ---------- header ---------- */
+header.topbar{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:16px 22px 12px;max-width:1720px;margin:0 auto;
+}
+.logo{
+  width:58px;height:58px;background:var(--ink);color:var(--yellow);flex:0 0 auto;
+  display:grid;place-items:center;font-size:30px;border-radius:10px;transform:rotate(-4deg);
+  box-shadow:4px 4px 0 var(--orange);
+}
+.brand,#logoHome{cursor:pointer}
+.brand h1{font-family:"Archivo Black","Archivo",sans-serif;font-size:clamp(21px,2.4vw,31px);letter-spacing:.5px;margin:0;line-height:1.08}
+.brand h1 .dot{color:var(--orange)}
+.brand h1 .grad{background:linear-gradient(92deg,var(--orange) 0%,#E8A100 48%,var(--lime-d) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:5px 0 0;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:2.6px;color:var(--muted);text-transform:uppercase}
+.top-pills{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{
+  font-family:"Space Mono",monospace;font-size:12.5px;font-weight:700;
+  border:2.5px solid var(--ink);border-radius:999px;padding:8px 16px;background:var(--card);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.pill.dark{background:var(--ink);color:var(--paper)}
+.pill.dark .g{color:var(--lime)}
+.pill.lime{background:var(--lime);transform:rotate(1deg)}
+.pill .dotlive{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink);margin-right:7px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+
+/* ---------- layout ---------- */
+main.layout{
+  max-width:1720px;margin:0 auto;padding:20px;display:grid;gap:18px;align-items:start;
+  grid-template-columns:324px minmax(0,1fr) 304px;
+}
+.panel{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px;
+}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2.5px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.panel-head{cursor:pointer;user-select:none}
+.collapse-btn{font-family:"Space Mono",monospace;font-weight:700;font-size:15px;line-height:1.25;border:2px solid var(--ink);border-radius:8px;background:var(--yellow);box-shadow:2px 2px 0 var(--ink);padding:2px 9px;transition:transform .3s ease;flex:0 0 auto}
+.panel.collapsed .collapse-btn{transform:rotate(180deg)}
+main.layout{transition:grid-template-columns .35s ease}
+body.left-closed main.layout{grid-template-columns:58px minmax(0,1fr) 304px}
+body.right-closed main.layout{grid-template-columns:324px minmax(0,1fr) 58px}
+body.left-closed.right-closed main.layout{grid-template-columns:58px minmax(0,1fr) 58px}
+.panel.collapsed{padding:16px 6px;overflow:hidden}
+.panel.collapsed>*{display:none!important}
+.panel.collapsed .rail-label{display:flex!important}
+.rail-label{display:none;writing-mode:vertical-rl;align-items:center;margin:0 auto;font-family:"Archivo Black","Archivo",sans-serif;font-size:13px;letter-spacing:4px;cursor:pointer;text-transform:uppercase;color:var(--muted);max-height:60vh}
+.kicker{font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:2.4px;color:var(--orange);text-transform:uppercase}
+.panel-title{font-family:"Archivo Black","Archivo",sans-serif;font-size:26px;line-height:1.05;margin:4px 0 0;text-transform:uppercase}
+.sticker{
+  font-family:"Space Mono",monospace;font-weight:700;font-size:11px;letter-spacing:1px;
+  border:2.5px solid var(--ink);border-radius:9px;padding:5px 10px;box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(2deg);background:var(--lime);white-space:nowrap;
+}
+.sticker.yellow{background:var(--yellow);transform:rotate(-2deg)}
+.sticker.orange{background:var(--orange);color:#fff}
+aside.panel{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+
+/* ---------- left: index ---------- */
+.searchbox{position:relative;margin-bottom:12px}
+.searchbox input{
+  width:100%;font-family:"Space Mono",monospace;font-size:13px;color:var(--ink);
+  border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:12px 44px 12px 14px;outline:none;
+  box-shadow:inset 2px 2px 0 rgba(22,19,15,.08);
+}
+.searchbox input:focus{border-color:var(--orange);box-shadow:3px 3px 0 var(--orange)}
+.searchbox kbd{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-family:"Space Mono",monospace;font-size:10px;border:2px solid var(--ink);border-radius:6px;
+  padding:2px 6px;background:var(--yellow);box-shadow:2px 2px 0 var(--ink);
+}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{
+  font-family:"Space Mono",monospace;font-size:11px;font-weight:700;border:2px solid var(--ink);
+  background:#fff;border-radius:999px;padding:5px 11px;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .08s, box-shadow .08s, background .15s;
+}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.chip.on{background:var(--ink);color:var(--lime)}
+.prog{border:2.5px dashed var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:16px;background:var(--paper)}
+.prog .row{display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:1.4px}
+.progbar{height:16px;border:2.5px solid var(--ink);border-radius:9px;background:#fff;margin-top:9px;overflow:hidden}
+.progbar>i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--lime) 0 12px,var(--lime-d) 12px 24px);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.group{margin-bottom:16px}
+.group>button{
+  width:100%;display:flex;align-items:center;gap:9px;background:none;border:none;padding:4px 2px;text-align:left;
+}
+.group .gname{font-family:"Archivo Black","Archivo",sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.4px}
+.group .gcount{font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;background:var(--yellow);border:2px solid var(--ink);border-radius:7px;padding:1px 7px;box-shadow:2px 2px 0 var(--ink)}
+.group .caret{margin-left:auto;font-family:"Space Mono",monospace;font-weight:700;transition:transform .2s}
+.group.closed .caret{transform:rotate(-90deg)}
+.group.closed .gitems{display:none}
+.gitems{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.gitem{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+  border:2px solid var(--ink);border-radius:11px;background:#fff;padding:9px 11px;
+  font-size:13px;font-weight:700;line-height:1.3;transition:transform .08s,box-shadow .08s,background .15s;
+}
+.gitem:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.gitem .num{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;background:var(--paper);border:2px solid var(--ink);border-radius:7px;padding:2px 6px;flex:0 0 auto;margin-top:1px}
+.gitem .tick{margin-left:auto;flex:0 0 auto;width:20px;height:20px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-size:12px;background:#fff;color:transparent}
+.gitem.done .tick{background:var(--lime);color:var(--ink)}
+.gitem.on{background:var(--ink);color:var(--paper)}
+.gitem.on .num{background:var(--orange);color:#fff;border-color:var(--paper)}
+.gitem.on .tick{border-color:var(--paper)}
+.gitem.done .ttl{color:var(--muted)}
+.gitem.on.done .ttl{color:var(--paper)}
+.empty-note{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);padding:10px 4px}
+
+/* ---------- centre: chapter ---------- */
+.chapter-head{border-bottom:2.5px solid var(--ink);padding-bottom:14px;margin-bottom:6px}
+.chapter-title{font-family:"Archivo Black","Archivo",sans-serif;font-size:clamp(24px,3vw,38px);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:4px 10px;background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.badge.course{background:var(--ink);color:var(--paper)}
+.badge.course b{color:var(--lime)}
+.badge.yellow{background:var(--yellow)}
+.badge.lime{background:var(--lime)}
+.badge.orange{background:var(--orange);color:#fff}
+button.badge:hover{transform:translate(-1px,-1px)}
+button.badge:active{transform:translate(1px,1px);box-shadow:none}
+#doneBtn.done{background:var(--lime);color:var(--ink)}
+#content{font-size:var(--content-font);line-height:1.62;padding-top:8px}
+#content>h1{display:none}
+#content h2{
+  font-family:"Archivo Black","Archivo",sans-serif;font-size:1.42em;line-height:1.15;margin:2em 0 .7em;
+  padding-bottom:8px;border-bottom:3px solid var(--ink);scroll-margin-top:20px;
+}
+#content h2:first-child{margin-top:.4em}
+#content h3{font-size:1.16em;font-weight:900;margin:1.5em 0 .5em;scroll-margin-top:20px}
+#content h4{font-size:1.03em;font-weight:900;margin:1.15em 0 .4em;color:var(--orange-d)}
+#content p{margin:.55em 0}
+#content ul,#content ol{margin:.5em 0 .9em;padding-left:1.45em}
+#content li{margin:.28em 0}
+#content li::marker{color:var(--orange);font-weight:900}
+#content a{color:var(--orange-d);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+#content a:hover{background:var(--yellow);color:var(--ink)}
+#content strong{font-weight:900}
+#content blockquote{
+  margin:1em 0;border:2.5px solid var(--ink);border-left:10px solid var(--yellow);border-radius:12px;
+  background:#FFF6D6;padding:12px 16px;box-shadow:var(--shadow-sm);
+}
+#content blockquote p{margin:.3em 0}
+#content code{font-family:"Space Mono",monospace;font-size:.86em;background:#F1E7CE;border:1.5px solid var(--ink);border-radius:6px;padding:1px 6px}
+#content pre{background:var(--ink);color:#F5EFE0;border:2.5px solid var(--ink);border-radius:14px;box-shadow:var(--shadow-sm);padding:16px 18px;overflow:auto;margin:1.1em 0}
+#content pre code{background:none;border:none;color:inherit;padding:0;font-size:13.5px;line-height:1.55}
+#content .tblwrap{overflow-x:auto;margin:1.1em 0;border:2.5px solid var(--ink);border-radius:14px;box-shadow:var(--shadow-sm);background:#fff}
+#content table{border-collapse:collapse;width:100%;font-size:.88em;margin:0}
+#content th{background:var(--ink);color:var(--paper);font-family:"Space Mono",monospace;font-size:.78em;letter-spacing:1px;text-transform:uppercase;text-align:left;padding:10px 12px;border-right:2px solid var(--ink)}
+#content td{padding:9px 12px;border-top:2px solid rgba(22,19,15,.85);border-right:2px solid rgba(22,19,15,.35);vertical-align:top}
+#content tr td:last-child,#content tr th:last-child{border-right:none}
+#content tbody tr:nth-child(even) td{background:#FBF3DE}
+#content img{max-width:100%;height:auto;border:2.5px solid var(--ink);border-radius:14px;box-shadow:var(--shadow-sm);margin:.8em 0 .3em;background:#fff}
+#content hr{border:none;border-top:3px dashed var(--ink);margin:2em 0}
+#content .mermaid-box{
+  border:2.5px dashed var(--ink);border-radius:14px;background:#FFFBEF;padding:18px 14px;margin:1.1em 0;overflow-x:auto;
+  background-image:radial-gradient(rgba(22,19,15,.13) 1.2px,transparent 1.3px);background-size:18px 18px;
+}
+#content .mermaid-box svg{max-width:100%;height:auto}
+#content .mermaid-fallback{white-space:pre-wrap;font-family:"Space Mono",monospace;font-size:12.5px}
+.caption{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);margin:.2em 0 1em}
+.chapter-nav{display:flex;gap:12px;margin-top:26px;border-top:2.5px solid var(--ink);padding-top:18px}
+.navbtn{
+  flex:1;border:2.5px solid var(--ink);border-radius:13px;background:var(--card);box-shadow:var(--shadow-sm);
+  padding:13px 16px;text-align:left;font-weight:900;font-size:14px;transition:transform .08s,box-shadow .08s;
+}
+.navbtn small{display:block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1.6px;color:var(--orange-d);margin-bottom:4px}
+.navbtn.next{text-align:right;background:var(--orange);color:#fff}
+.navbtn.next small{color:var(--yellow)}
+.navbtn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+
+/* ---------- right: inspector ---------- */
+.receipt{border:2.5px dashed var(--ink);border-radius:13px;background:var(--paper);padding:14px 16px;margin-bottom:16px;position:relative}
+.receipt .tag{position:absolute;top:-13px;right:12px;background:var(--lime);border:2px solid var(--ink);border-radius:8px;font-family:"Space Mono",monospace;font-size:10px;font-weight:700;padding:2px 9px;transform:rotate(2deg)}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1.5px dotted rgba(22,19,15,.5)}
+.stat:last-child{border-bottom:none}
+.stat .k{font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:1.8px;color:var(--muted)}
+.stat .v{font-family:"Archivo Black","Archivo",sans-serif;font-size:19px}
+.stat .v small{font-family:"Space Mono",monospace;font-size:10px;font-weight:700;color:var(--muted)}
+.stat .v.hot{color:var(--orange-d)}
+.ctl{padding:13px 0;border-bottom:2px solid rgba(22,19,15,.15)}
+.ctl:last-child{border-bottom:none}
+.ctl .lab{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:14.5px;margin-bottom:4px}
+.ctl .val{font-family:"Space Mono",monospace;font-weight:700;font-size:12px;background:var(--ink);color:var(--yellow);border-radius:7px;padding:3px 9px;border:2px solid var(--ink)}
+.ctl .hint{font-size:12px;color:var(--muted);margin:2px 0 8px;line-height:1.45}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:2px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--ink);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;background:var(--orange);border:3px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink);cursor:grab}
+input[type=range]::-moz-range-track{height:5px;background:var(--ink);border-radius:3px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--orange);border:3px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink);cursor:grab}
+.switchrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.switchrow .t{font-weight:900;font-size:14.5px}
+.switchrow .s{font-size:12px;color:var(--muted);line-height:1.4}
+.switch{position:relative;flex:0 0 auto;width:58px;height:31px}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .tr{position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:999px;background:#fff;transition:background .18s;cursor:pointer}
+.switch .tr::after{content:"";position:absolute;top:3px;left:4px;width:21px;height:21px;border-radius:50%;background:var(--ink);transition:transform .18s}
+.switch input:checked + .tr{background:var(--lime)}
+.switch input:checked + .tr::after{transform:translateX(26px)}
+.toclist{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.toclist a{
+  font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;padding:7px 10px;
+  border:2px solid transparent;border-radius:9px;line-height:1.35;
+}
+.toclist a:hover{border-color:var(--ink);background:#fff}
+.toclist a.on{background:var(--ink);color:var(--yellow)}
+.toclist a.lvl3{padding-left:24px;font-weight:500;font-size:12px}
+.srclist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.srclist a{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--orange-d);word-break:break-all;text-decoration:none;border-bottom:1.5px dotted var(--orange-d);padding-bottom:3px}
+.srclist a:hover{background:var(--yellow);color:var(--ink)}
+.actbtn{
+  width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;margin-top:9px;
+  font-weight:900;font-size:14px;background:#fff;box-shadow:var(--shadow-sm);text-align:left;
+  display:flex;justify-content:space-between;align-items:center;transition:transform .08s,box-shadow .08s;
+}
+.actbtn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.actbtn.primary{background:var(--yellow)}
+.actbtn .arr{font-family:"Space Mono",monospace}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:120;opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--lime);font-family:"Space Mono",monospace;font-weight:700;font-size:13px;
+  border:2.5px solid var(--ink);border-radius:12px;padding:12px 20px;box-shadow:5px 5px 0 var(--orange);
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2);max-width:90vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- session footer ---------- */
+.session{
+  max-width:1720px;margin:0 auto 26px;padding:0 20px;
+}
+.session-in{
+  background:var(--ink);color:var(--paper);border:2.5px solid var(--ink);border-radius:var(--radius);
+  box-shadow:6px 6px 0 var(--orange);padding:18px 22px;display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;
+}
+.session-in .st{font-family:"Archivo Black","Archivo",sans-serif;text-transform:uppercase}
+.session-in .st small{display:block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:700}
+.session-in .stat2 .k{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1.8px;color:#B8AE9C;font-weight:700}
+.session-in .stat2 .v{font-family:"Archivo Black","Archivo",sans-serif;font-size:24px;color:var(--paper)}
+.session-in .stat2 .v em{font-style:normal;color:var(--yellow);font-size:12px;font-family:"Space Mono",monospace}
+.session-in .right{margin-left:auto;font-family:"Space Mono",monospace;font-size:11px;color:var(--lime);font-weight:700;letter-spacing:1.5px;text-align:right;line-height:1.7}
+
+/* ---------- frozen chapter header + smooth internal scroll ---------- */
+#chapterPanel{display:flex;flex-direction:column;position:sticky;top:14px;height:calc(100vh - 28px)}
+.chapter-head{flex:0 0 auto}
+#content{flex:1 1 auto;min-height:0;overflow-y:auto;scroll-behavior:smooth;padding-right:8px;scrollbar-width:none}
+#content::-webkit-scrollbar{display:none}
+.chapter-nav{flex:0 0 auto}
+#content.chapter-enter{animation:chapIn .38s ease-out}
+@keyframes chapIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#content{scroll-behavior:auto}#content.chapter-enter{animation:none}}
+
+/* ---------- home: course picker ---------- */
+#homeView{display:none;max-width:1720px;margin:0 auto;padding:20px}
+body.home-mode #homeView{display:block}
+body.home-mode main.layout{display:none}
+.home-title{font-family:"Archivo Black","Archivo",sans-serif;font-size:clamp(30px,5vw,54px);line-height:1;margin:8px 0 8px}
+.home-sub{color:var(--muted);font-size:16px;line-height:1.55;max-width:740px;margin:0}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin-top:18px}
+#homeView{scrollbar-width:none}
+#homeView::-webkit-scrollbar{display:none}
+.course-card{
+  display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;min-height:190px;
+  background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px;color:var(--ink);transition:transform .1s,box-shadow .1s;
+}
+.course-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.course-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.cc-top{display:flex;justify-content:space-between;align-items:center}
+.cc-num{font-family:"Space Mono",monospace;font-weight:700;font-size:13px;color:var(--orange-d);letter-spacing:2px}
+.cc-count{font-family:"Space Mono",monospace;font-weight:700;font-size:11px;background:var(--ink);color:var(--lime);border:2px solid var(--ink);border-radius:8px;padding:3px 9px}
+.cc-name{font-family:"Archivo Black","Archivo",sans-serif;font-size:25px;line-height:1.08;text-transform:uppercase}
+.cc-tag{color:var(--muted);font-size:14px;line-height:1.5;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc-stats{display:flex;flex-wrap:wrap;gap:7px}
+.cc-stats .badge{box-shadow:2px 2px 0 var(--ink)}
+.cc-go{font-family:"Space Mono",monospace;font-weight:700;font-size:13px;color:var(--orange-d);letter-spacing:1px}
+
+/* ---------- single-course sidebar head ---------- */
+.side-course{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.side-course .gname{font-family:"Archivo Black","Archivo",sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.4px}
+.side-course .gcount{font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;background:var(--yellow);border:2px solid var(--ink);border-radius:7px;padding:1px 7px;box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- animated chapter-depth bar (in frozen header) ---------- */
+.chap-nav{display:flex;gap:10px;margin-top:12px}
+.chap-nav .navbtn{flex:1;min-width:0;padding:8px 14px;font-size:13px;border-radius:11px;box-shadow:3px 3px 0 var(--ink);text-align:left}
+.chap-nav .navbtn small{display:inline;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1.4px;color:var(--orange-d);margin:0 8px 0 0}
+.chap-nav .navbtn span{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.chap-nav .head-prev span{max-width:calc(100% - 58px);display:inline-block}
+.chap-nav .head-next{background:var(--orange);color:#fff;text-align:right}
+.chap-nav .head-next small{color:var(--yellow)}
+.chap-nav .head-next span{max-width:calc(100% - 64px);display:inline-block}
+.chap-prog{display:flex;align-items:center;gap:10px;margin-top:2px}
+.chap-prog-track{
+  position:relative;flex:1;height:16px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;
+  box-shadow:2px 2px 0 var(--ink);
+  background-image:linear-gradient(90deg,rgba(22,19,15,.16) 2px,transparent 2px);background-size:10% 100%;
+}
+.chap-prog-clip{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+#chapProgFill{
+  display:block;height:100%;width:0%;
+  background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--orange),var(--yellow) 55%,var(--lime));
+  animation:progstripes 1s linear infinite;
+}
+@keyframes progstripes{to{background-position:23px 0,0 0}}
+#chapProgKnob{
+  position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+  background:var(--ink);color:var(--yellow);border:2.5px solid var(--ink);display:grid;place-items:center;
+  font-size:13px;line-height:1;pointer-events:none;transition:left .12s linear;animation:knobpulse 1.6s ease-out infinite;
+}
+@keyframes knobpulse{0%{box-shadow:0 0 0 3px var(--orange)}70%{box-shadow:0 0 0 9px rgba(255,74,28,0)}100%{box-shadow:0 0 0 3px rgba(255,74,28,0)}}
+#chapProgPct{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;min-width:42px;text-align:right;color:var(--orange-d)}
+@media (prefers-reduced-motion:reduce){#chapProgFill,#chapProgKnob{animation:none}}
+
+/* ---------- Recall Gym ---------- */
+#gymView{display:none;flex:1 1 auto;min-height:0;overflow-y:auto;width:100%;max-width:1720px;margin:0 auto;padding:20px}
+body.gym-mode #gymView{display:block}
+body.gym-mode main.layout{display:none}
+.gym-panel{max-width:880px;margin:0 auto}
+.train-cta{width:auto;margin-top:16px}
+.gym-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.gym-q{font-size:clamp(19px,2.4vw,25px);font-weight:900;line-height:1.4;margin:14px 0 16px}
+.gym-ta{
+  width:100%;min-height:112px;border:2.5px solid var(--ink);border-radius:13px;padding:14px 16px;
+  font-family:inherit;font-size:16px;line-height:1.55;background:#fff;resize:vertical;box-shadow:inset 2px 2px 0 rgba(22,19,15,.08);
+}
+.gym-ta:focus{outline:none;border-color:var(--orange);box-shadow:3px 3px 0 var(--orange)}
+.conf-label{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--muted);margin:16px 0 8px;text-transform:uppercase}
+.conf-row{display:flex;gap:8px;flex-wrap:wrap}
+.conf-btn{flex:1;min-width:120px;min-height:46px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font-weight:900;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.conf-btn.on{background:var(--ink);color:var(--lime)}
+.gym-reveal{
+  width:100%;min-height:54px;margin-top:18px;border:2.5px solid var(--ink);border-radius:13px;background:var(--orange);
+  color:#fff;font-weight:900;font-size:16px;box-shadow:var(--shadow-sm);
+}
+.gym-reveal:hover{transform:translate(-1px,-1px)}
+.gym-your-answer{font-size:14px;color:var(--muted);border-left:6px solid var(--yellow);background:#FFF6D6;border-radius:10px;padding:10px 14px;margin:14px 0 0}
+.gym-back{border:2.5px dashed var(--ink);border-radius:13px;background:var(--paper);padding:16px 18px;margin-top:14px;font-size:16px;line-height:1.6}
+.grade-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.grade-btn{flex:1;min-width:112px;min-height:52px;border:2.5px solid var(--ink);border-radius:12px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink);background:#fff}
+.grade-btn small{display:block;font-family:"Space Mono",monospace;font-size:10px;font-weight:700;opacity:.75;margin-top:2px}
+.grade-btn.g-again{background:var(--orange);color:#fff}
+.grade-btn.g-hard{background:var(--yellow)}
+.grade-btn.g-good{background:var(--lime)}
+.grade-btn.g-easy{background:var(--ink);color:var(--lime)}
+.gym-hint{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
+.gym-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.gym-sum{border:2.5px solid var(--ink);border-radius:13px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:14px;text-align:center}
+.gym-sum .v{font-family:"Archivo Black","Archivo",sans-serif;font-size:28px}
+.gym-sum .k{font-family:"Space Mono",monospace;font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--muted);margin-top:4px}
+.gym-empty{text-align:center;padding:28px 10px}
+.gym-empty .big{font-family:"Archivo Black","Archivo",sans-serif;font-size:26px;margin-bottom:8px}
+@media (max-width:640px){ #gymView{padding:12px} .gym-panel{padding:14px} }
+@media print{ #gymView{display:none!important} }
+
+/* ---------- Gym speech-to-text (Whisper tiny, on-device) ---------- */
+.mic-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.mic-btn{flex:0 0 auto;background:var(--yellow)}
+.mic-btn.rec{background:var(--orange);color:#fff;animation:micpulse 1.2s ease-out infinite}
+@keyframes micpulse{0%{box-shadow:3px 3px 0 var(--ink),0 0 0 0 rgba(255,74,28,.55)}70%{box-shadow:3px 3px 0 var(--ink),0 0 0 12px rgba(255,74,28,0)}100%{box-shadow:3px 3px 0 var(--ink),0 0 0 0 rgba(255,74,28,0)}}
+.mic-status{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);line-height:1.5}
+@media (prefers-reduced-motion:reduce){.mic-btn.rec{animation:none}}
+
+/* ---------- Notes / Interview / Resources tabs ---------- */
+.seg-tabs{display:flex;gap:8px;margin-bottom:14px}
+.seg-tab{
+  flex:1;min-height:44px;border:2.5px solid var(--ink);border-radius:11px;background:#fff;
+  font-weight:900;font-size:13px;box-shadow:3px 3px 0 var(--ink);padding:9px 6px;color:var(--ink);
+}
+.seg-tab.on{background:var(--ink);color:var(--lime)}
+.seg-tab #intCount{font-family:"Space Mono",monospace;font-size:10px;opacity:.85}
+#interviewList,#resourcesNav{display:none}
+body[data-view-mode="interview"] #interviewList{display:block}
+body[data-view-mode="resources"] #resourcesNav{display:block}
+body[data-view-mode="interview"] #navList,body[data-view-mode="resources"] #navList{display:none}
+body[data-view-mode="resources"] .searchbox{display:none}
+#interviewView,#resourcesView{display:none;flex:1 1 auto;min-height:0;overflow-y:auto;scroll-behavior:smooth;padding-right:8px}
+body[data-view-mode="interview"] #interviewView{display:block}
+body[data-view-mode="resources"] #resourcesView{display:block}
+body[data-view-mode="interview"] #content,body[data-view-mode="interview"] .chapter-head{display:none}
+body[data-view-mode="resources"] #content,body[data-view-mode="resources"] .chapter-head{display:none}
+body[data-view-mode="interview"] .toc-ctl,body[data-view-mode="interview"] .src-ctl,
+body[data-view-mode="resources"] .toc-ctl,body[data-view-mode="resources"] .src-ctl{display:none}
+.int-q{font-size:clamp(20px,2.6vw,27px);font-weight:900;line-height:1.35;margin:16px 0}
+.int-nav{display:flex;gap:10px;margin-top:18px}
+.int-nav .grade-btn{flex:1}
+.res-h{font-family:"Archivo Black","Archivo",sans-serif;font-size:20px;text-transform:uppercase;margin:1.5em 0 .5em;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.res-h:first-child{margin-top:.2em}
+.res-link{display:block;font-family:"Space Mono",monospace;font-size:12.5px;color:var(--orange-d);word-break:break-all;text-decoration:none;padding:8px 10px;border-bottom:1.5px dotted rgba(22,19,15,.4)}
+.res-link:hover{background:var(--yellow);color:var(--ink)}
+.res-chapter{margin-top:1.2em}
+.res-chapter .gname{font-family:"Archivo Black","Archivo",sans-serif;font-size:14px;text-transform:uppercase}
+.res-visit{margin-left:8px;font-family:"Space Mono",monospace;font-size:10px;font-weight:700}
+@media (min-width:1021px){ body[data-view-mode="interview"] #interviewView,body[data-view-mode="resources"] #resourcesView{scrollbar-width:none} }
+
+.loading{padding:60px 20px;text-align:center;font-family:"Space Mono",monospace;font-weight:700}
+.loading .spin{font-size:44px;display:inline-block;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ---------- desktop app shell: NO main-page scroll, panels fill the screen ---------- */
+@media (min-width:1021px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:none}
+  header.topbar{flex:0 0 auto}
+  main.layout{flex:1 1 auto;min-height:0;align-items:stretch;padding-top:4px;grid-template-rows:minmax(0,1fr)}
+  main.layout>*{min-height:0}
+  aside.panel{position:static;height:100%;max-height:none}
+  #chapterPanel{position:static;height:100%}
+  body.home-mode #homeView{flex:1 1 auto;min-height:0;overflow-y:auto}
+  /* Home picker fits the window height on laptops — no page scrolling. */
+  body.home-mode #homeView{padding-top:10px}
+  body.home-mode .home-hero{padding:12px 18px}
+  body.home-mode .home-title{font-size:clamp(25px,2.6vw,34px);margin:6px 0 5px}
+  body.home-mode .home-sub{font-size:14px;line-height:1.4}
+  body.home-mode .course-grid{gap:12px;margin-top:12px}
+  body.home-mode .course-card{min-height:144px;padding:13px 16px;gap:7px}
+  body.home-mode .cc-name{font-size:19px}
+  body.home-mode .cc-tag{font-size:12.5px;line-height:1.35}
+  body.home-mode .cc-stats .badge{font-size:10px;padding:3px 8px}
+  body.home-mode .train-cta{margin-top:10px;min-height:42px;padding:9px 16px}
+}
+@media (max-width:1280px){ main.layout{grid-template-columns:292px minmax(0,1fr) 272px} }
+/* ---------- mobile bottom bar (phone nav) ---------- */
+#bottomBar{display:none}
+.mobile-only{display:none}
+main.layout>*{min-width:0}
+@media (max-width:1020px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:none}
+  main.layout{flex:1 1 auto;min-height:0;overflow-y:auto}
+  body.home-mode #homeView{flex:1 1 auto;min-height:0;overflow-y:auto}
+  main.layout{grid-template-columns:minmax(0,1fr);padding:14px 14px 96px;gap:14px}
+  aside.panel{position:static;max-height:none;overflow:visible}
+  #chapterPanel{position:static;height:calc(100dvh - 185px)}
+  body.left-closed main.layout,body.right-closed main.layout{grid-template-columns:minmax(0,1fr)!important}
+  .collapse-btn{display:none}
+  .brand p{letter-spacing:1.4px}
+  .mobile-only{display:inline-flex}
+  /* index drawer: collapsed by default on phones, expanded with .open */
+  #indexPanel .searchbox,#indexPanel #navList,#indexPanel #interviewList,#indexPanel #resourcesNav{display:none}
+  #indexPanel.open .searchbox{display:block}
+  body[data-view-mode="notes"] #indexPanel.open #navList{display:block}
+  body[data-view-mode="interview"] #indexPanel.open #interviewList{display:block}
+  body[data-view-mode="resources"] #indexPanel.open #resourcesNav{display:block}
+  #indexPanel.open #indexChevron{transform:rotate(180deg)}
+  .chapter-nav{display:none}
+  .gitem{min-height:48px;padding:12px 13px;font-size:14px}
+  .chip{padding:9px 14px;font-size:12px}
+  .actbtn{min-height:50px}
+  .navbtn{min-height:56px}
+  #bottomBar{
+    display:flex;gap:9px;position:fixed;left:0;right:0;bottom:0;z-index:95;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--paper);border-top:3px solid var(--ink);
+  }
+  #bottomBar button{
+    flex:1;min-height:50px;border:2.5px solid var(--ink);border-radius:12px;background:var(--card);
+    box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:14px;
+  }
+  #bottomBar button:active{transform:translate(2px,2px);box-shadow:none}
+  #bottomBar #mNextBtn{background:var(--orange);color:#fff}
+  #bottomBar #mIndexBtn{background:var(--yellow)}
+  #bottomBar button:disabled{opacity:.35}
+  .toast{bottom:92px}
+}
+@media (max-width:640px){
+  header.topbar{padding:12px 14px 8px;gap:10px}
+  .logo{width:44px;height:44px;font-size:22px;border-radius:8px}
+  #chapterPanel{height:calc(100dvh - 178px)}
+  .brand h1{font-size:21px}
+  .brand p{font-size:9px;letter-spacing:1.2px}
+  .top-pills{gap:7px}
+  .top-pills .pill{font-size:11px;padding:6px 11px}
+  .ticker-track span{font-size:11px;letter-spacing:2px;padding:0 16px}
+  main.layout{padding:12px 12px 96px}
+  .panel{padding:14px;border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+  .panel-title{font-size:21px}
+  .chapter-title{font-size:23px}
+  #content h2{font-size:1.28em}
+  #content{line-height:1.58}
+  .stat .v{font-size:17px}
+  .searchbox input{font-size:16px;padding:13px 46px 13px 14px} /* 16px stops iOS zoom-on-focus */
+  .badge{font-size:10.5px;padding:5px 9px}
+}
+@media print{
+  html,body{height:auto;overflow:visible}
+  body{display:block}
+  main.layout{display:block;height:auto}
+  #chapterPanel{height:auto}
+  #content{overflow:visible}
+  header.topbar,.ticker,aside.panel,.chapter-nav,.toast{display:none!important}
+  body{background:#fff}
+  main.layout{grid-template-columns:1fr;padding:0}
+  .panel{border:none;box-shadow:none}
+  #content{font-size:12pt}
+}
+</style>
+</head>
+<body data-view-mode="notes">
+<header class="topbar">
+  <div class="logo" id="logoHome" title="Back to course picker"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4A1C"/><stop offset=".5" stop-color="#FFC400"/><stop offset="1" stop-color="#A8E10C"/></linearGradient></defs><path d="M12 12c1.8-3.2 5.2-4.6 7.4-2.4 2 2 .8 5.4-1.8 6.6C15 17.4 12.8 15.4 12 12zm0 0c-1.8 3.2-5.2 4.6-7.4 2.4-2-2-.8-5.4 1.8-6.6C9 6.6 11.2 8.6 12 12z" fill="none" stroke="url(#loopGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="brand" id="brandHome" title="Back to course picker">
+    <h1>AI ENGINEERING<span class="dot">·</span><span class="grad">NOTES LAB</span></h1>
+    <p>Read · Revise · Recap — Est. on a laptop</p>
+  </div>
+  <div class="top-pills">
+    <button class="pill lime" id="gymBtn" type="button" title="Recall Gym — spaced retrieval training">🏋 TRAIN <span id="gymDueCount"></span></button>
+    <span class="pill dark"><span class="g">●</span>&nbsp; <span id="pillCounts">… chapters</span></span>
+
+  </div>
+</header>
+
+<section id="homeView" aria-label="Choose a course">
+  <div class="panel home-hero">
+    <div class="kicker">00 · Start here</div>
+    <h2 class="home-title">PICK A COURSE</h2>
+    <p class="home-sub">Choose a course, then go deeper chapter by chapter. Every chapter has simple explanations, diagrams, official images, code, and interview traps.</p>
+    <button class="actbtn primary train-cta" id="homeTrainBtn" type="button">🏋 START RECALL TRAINING <span class="arr">→</span></button>
+  </div>
+  <div class="course-grid" id="courseGrid"></div>
+</section>
+
+<section id="gymView" aria-label="Recall Gym">
+  <div class="panel gym-panel">
+    <div class="panel-head" id="gymHead">
+      <div>
+        <div class="kicker">04 · Gym</div>
+        <div class="panel-title">Recall Gym</div>
+      </div>
+      <button class="chip" id="gymCloseBtn" type="button">✕ BACK TO NOTES</button>
+    </div>
+    <div id="gymBody"></div>
+  </div>
+</section>
+
+<main class="layout">
+  <!-- LEFT: index -->
+  <aside class="panel" id="indexPanel">
+    <div class="rail-label" title="Click to open">INDEX</div>
+    <div class="panel-head">
+      <div>
+        <div class="kicker">01 · Index</div>
+        <div class="panel-title" id="sideTitle">Courses</div>
+      </div>
+      <span class="collapse-btn" aria-hidden="true">‹</span>
+      <button type="button" class="chip mobile-only indexToggleBtn" id="indexChevron" aria-label="Toggle chapter index">INDEX ▾</button>
+    </div>
+    <div class="searchbox">
+      <input id="search" type="search" placeholder="Search chapters…  ( / )" autocomplete="off" aria-label="Search chapters">
+      <kbd>⌘K</kbd>
+    </div>
+    <div class="seg-tabs" role="tablist" aria-label="Course sections">
+      <button type="button" class="seg-tab on" id="tabNotes" data-mode="notes">📖 Notes</button>
+      <button type="button" class="seg-tab" id="tabInterview" data-mode="interview">🎯 Interview <span id="intCount"></span></button>
+      <button type="button" class="seg-tab" id="tabResources" data-mode="resources">🔗 Resources</button>
+    </div>
+    <nav id="navList" aria-label="Chapters"></nav>
+    <nav id="interviewList" aria-label="Interview questions"></nav>
+    <nav id="resourcesNav" aria-label="Resource sections"></nav>
+  </aside>
+
+  <!-- CENTRE: chapter -->
+  <section class="panel" id="chapterPanel">
+    <div class="chapter-head">
+      <div class="kicker" id="chapKicker">02 · Chapter</div>
+      <h2 class="chapter-title" id="chapTitle" style="border:none;margin:8px 0 10px;padding:0">Loading…</h2>
+      <div class="chap-prog" aria-hidden="true"><div class="chap-prog-track"><div class="chap-prog-clip"><i id="chapProgFill"></i></div><span id="chapProgKnob">✦</span></div><span id="chapProgPct">0%</span></div>
+      <div class="chap-nav">
+        <button class="navbtn head-prev" id="prevBtn" type="button"><small>← PREV</small><span id="prevTitle">—</span></button>
+        <button class="navbtn head-next" id="nextBtn" type="button"><small>NEXT →</small><span id="nextTitle">—</span></button>
+      </div>
+    </div>
+    <div id="content"><div class="loading"><span class="spin">✦</span><br><br>LOADING NOTES…</div></div>
+    <div id="interviewView"></div>
+    <div id="resourcesView"></div>
+  </section>
+
+  <!-- RIGHT: inspector -->
+  <aside class="panel" id="inspectorPanel">
+    <div class="rail-label" title="Click to open">INSPECTOR</div>
+    <div class="panel-head">
+      <div>
+        <div class="kicker">03 · X-Ray</div>
+        <div class="panel-title">Inspector</div>
+      </div>
+      <span class="collapse-btn" aria-hidden="true">›</span>
+    </div>
+
+    <div class="receipt">
+      <div class="stat"><span class="k">WORDS</span><span class="v" id="stWords">—</span></div>
+      <div class="stat"><span class="k">READ TIME</span><span class="v" id="stRead">—</span></div>
+      <div class="stat"><span class="k">DIAGRAMS</span><span class="v hot" id="stDiagrams">—</span></div>
+      <div class="stat"><span class="k">IMAGES</span><span class="v" id="stImages">—</span></div>
+      <div class="stat"><span class="k">SOURCE LINKS</span><span class="v" id="stLinks">—</span></div>
+      <div class="stat"><span class="k">FILE</span><span class="v" id="stFile" style="font-size:12px;font-family:'Space Mono',monospace">—</span></div>
+    </div>
+
+    <div class="ctl toc-ctl">
+      <div class="lab">On this page <span class="val" id="tocCount">0</span></div>
+      <nav class="toclist" id="tocList"></nav>
+    </div>
+
+    <div class="ctl src-ctl">
+      <div class="lab">Official sources</div>
+      <div class="srclist" id="srcList"><span class="empty-note">—</span></div>
+    </div>
+
+    <button class="actbtn primary" id="gymChapterBtn" type="button">🏋 Train this chapter <span class="arr">→</span></button>
+    <button class="actbtn" id="copyBtn">Copy markdown <span class="arr">⧉ →</span></button>
+    <button class="actbtn" id="downloadBtn">Download .md <span class="arr">↓ →</span></button>
+    <button class="actbtn" id="printBtn">Print / save PDF <span class="arr">⎙ →</span></button>
+  </aside>
+</main>
+
+<nav id="bottomBar" aria-label="Chapter navigation">
+  <button type="button" id="mPrevBtn">← Prev</button>
+  <button type="button" class="indexToggleBtn" id="mIndexBtn">☰ Index</button>
+  <button type="button" id="mNextBtn">Next →</button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/notes-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var contentEl = $("content"), navList = $("navList"), toastEl = $("toast");
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function slugify(t, i){
+  return "h-" + i + "-" + t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);
+}
+
+/* ---------- data ---------- */
+var DATA = window.HF_NOTES || null;
+if (!DATA || !DATA.notes || !DATA.notes.length){
+  contentEl.innerHTML = '<div class="loading">✦<br><br>NO NOTES FOUND.<br><br>Run <b>python tools/build_notes_data.py</b> from the repo root,<br>then reload this page.</div>';
+  return;
+}
+var NOTES = DATA.notes, COURSES = DATA.courses;
+var byId = {}; NOTES.forEach(function(n){ byId[n.id] = n; });
+var courseLabel = {}; COURSES.forEach(function(c){ courseLabel[c.id] = c.label; });
+
+function wordsOf(md){ return (md.match(/\S+/g) || []).length; }
+function readMins(md){ return Math.max(1, Math.round(wordsOf(md) / 200)); }
+function countDiagrams(md){ return (md.match(/```mermaid/g) || []).length; }
+function countImages(md){ return (md.match(/!\[/g) || []).length; }
+function sourceLinks(md){
+  var idx = md.search(/^##\s+Sources/im);
+  var seg = idx >= 0 ? md.slice(idx) : md;
+  var urls = seg.match(/https?:\/\/[^\s)|\]]+/g) || [];
+  var seen = {}, out = [];
+  urls.forEach(function(u){ u = u.replace(/[.,;]+$/,""); if(!seen[u]){ seen[u]=1; out.push(u); } });
+  return out.slice(0, 14);
+}
+function shortTitle(n){
+  var t = n.title.replace(/^.*?·\s*/, function(m){ return m; });
+  return t.length > 64 ? t.slice(0, 63) + "…" : t;
+}
+
+$("pillCounts").textContent = NOTES.length + " CHAPTERS · " + COURSES.length + " COURSES";
+
+/* ---------- sidebar: ONLY the selected course (focus mode) ---------- */
+var activeCourse = COURSES[0].id, query = "", current = null;
+
+function noteMatches(n){
+  if (n.course !== activeCourse) return false;
+  if (!query) return true;
+  var hay = (n.title + " " + n.file).toLowerCase();
+  return hay.indexOf(query) >= 0;
+}
+
+function scrollPanelTo(panel, el){
+  if (!panel || !el || document.body.classList.contains("home-mode")) return;
+  var delta = el.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+  panel.scrollTop += delta - (panel.clientHeight / 2) + (el.offsetHeight / 2);
+}
+
+function renderNav(){
+  var items = NOTES.filter(noteMatches);
+  var label = courseLabel[activeCourse] || "";
+  var stEl = $("sideTitle"); if (stEl) stEl.textContent = label;
+  var icEl = $("intCount"); if (icEl) icEl.textContent = (typeof intList === "function" && intList().length) ? "(" + intList().length + ")" : "";
+  var head = '<div class="side-course"><span class="gname">' + esc(label) + '</span>' +
+    '<span class="gcount">' + NOTES.filter(function(n){ return n.course === activeCourse; }).length + '</span></div>';
+  if (!items.length){
+    navList.innerHTML = head + '<div class="empty-note">No chapters match in this course.</div>';
+    return;
+  }
+  navList.innerHTML = head + '<div class="gitems">' + items.map(function(n, i){
+    var on = current && current.id === n.id ? " on" : "";
+    var num = String(i).padStart(2,"0");
+    return '<button type="button" class="gitem' + on + '" data-id="' + esc(n.id) + '">' +
+      '<span class="num">' + num + '</span><span class="ttl">' + esc(shortTitle(n)) + '</span></button>';
+  }).join("") + "</div>";
+  navList.querySelectorAll(".gitem").forEach(function(b){
+    b.addEventListener("click", function(){ selectNote(b.getAttribute("data-id"), true); });
+  });
+  var act = navList.querySelector(".gitem.on");
+  if (act) scrollPanelTo($("indexPanel"), act);
+}
+
+/* ---------- collapsible side panels (click heading to open/close) ---------- */
+function syncPanelClasses(){
+  document.body.classList.toggle("left-closed", $("indexPanel").classList.contains("collapsed"));
+  document.body.classList.toggle("right-closed", $("inspectorPanel").classList.contains("collapsed"));
+}
+function togglePanel(panel){
+  if (!panel || window.innerWidth <= 1020) return;
+  panel.classList.toggle("collapsed");
+  syncPanelClasses();
+}
+document.querySelectorAll(".panel-head").forEach(function(h){
+  h.addEventListener("click", function(e){
+    if (e.target.closest("button,input,a")) return;
+    if (h.closest("#gymView")) return;
+    togglePanel(h.closest(".panel"));
+  });
+});
+document.querySelectorAll(".rail-label").forEach(function(r){
+  r.addEventListener("click", function(){ togglePanel(r.closest(".panel")); });
+});
+
+$("search").addEventListener("input", function(e){
+  query = e.target.value.trim().toLowerCase();
+  if (viewMode === "interview") renderInterviewList();
+  else if (viewMode === "notes") renderNav();
+});
+$("search").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){
+    var first = NOTES.filter(noteMatches)[0];
+    if (first){ selectNote(first.id, true); toast("Opened: " + first.title); }
+  }
+});
+
+/* ---------- rendering a chapter ---------- */
+var hasMarked = typeof marked !== "undefined";
+if (hasMarked && marked.setOptions) { try { marked.setOptions({ gfm:true, breaks:false }); } catch(e){} }
+var hasMermaid = typeof mermaid !== "undefined";
+if (hasMermaid){
+  try {
+    mermaid.initialize({ startOnLoad:false, securityLevel:"strict", theme:"base",
+      themeVariables:{ primaryColor:"#FFFDF6", primaryBorderColor:"#16130F", primaryTextColor:"#16130F",
+        lineColor:"#FF4A1C", secondaryColor:"#FBF3DE", tertiaryColor:"#A8E10C", fontFamily:"Archivo, sans-serif", fontSize:"14px" },
+      flowchart:{ curve:"basis", htmlLabels:true } });
+  } catch(e){ hasMermaid = false; }
+}
+
+function renderMarkdown(md){
+  if (!hasMarked) return '<pre class="mermaid-fallback">' + esc(md) + "</pre>";
+  return marked.parse(md);
+}
+
+var tocEntries = [];
+function buildToc(){
+  tocEntries = [];
+  var heads = contentEl.querySelectorAll("h2, h3");
+  var tocHtml = "";
+  heads.forEach(function(h, i){
+    if (!h.id) h.id = slugify(h.textContent, i);
+    tocEntries.push({ id:h.id, top:h.offsetTop, el:h });
+    tocHtml += '<a href="#' + h.id + '" data-toc="' + h.id + '" class="' + (h.tagName === "H3" ? "lvl3" : "") + '">' + esc(h.textContent.trim()) + "</a>";
+  });
+  $("tocList").innerHTML = tocHtml || '<span class="empty-note">No headings in this chapter.</span>';
+  $("tocCount").textContent = tocEntries.length;
+  $("tocList").querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-toc"));
+      if (t){
+        var r = t.getBoundingClientRect(), cr = contentEl.getBoundingClientRect();
+        contentEl.scrollTo({ top: contentEl.scrollTop + (r.top - cr.top) - 10, behavior:"smooth" });
+      }
+    });
+  });
+}
+
+function enhanceContent(){
+  /* tables -> wrapper */
+  contentEl.querySelectorAll("table").forEach(function(t){
+    var w = document.createElement("div"); w.className = "tblwrap";
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+  /* image captions: italic line right after an image */
+  contentEl.querySelectorAll("img").forEach(function(im){
+    var sib = im.nextElementSibling;
+    if (sib && sib.tagName === "P" && sib.querySelector("em")) sib.classList.add("caption");
+  });
+  /* mermaid blocks */
+  var nodes = [];
+  contentEl.querySelectorAll("pre code.language-mermaid").forEach(function(code){
+    var box = document.createElement("div"); box.className = "mermaid-box mermaid";
+    box.textContent = code.textContent;
+    code.closest("pre").replaceWith(box); nodes.push(box);
+  });
+  if (hasMermaid && nodes.length){
+    if (mermaid.run) { Promise.resolve(mermaid.run({ nodes:nodes })).catch(function(){ nodes.forEach(function(b){ b.classList.add("mermaid-fallback"); }); }).then(function(){ updateReadbar(); }); }
+  }
+}
+
+function selectNote(id, scrollTop){
+  var n = byId[id]; if (!n) return;
+  current = n; activeCourse = n.course;
+  if (!document.body.classList.contains("home-mode")) {
+    try { history.replaceState(null, "", "#/" + encodeURIComponent(id)); } catch(e){}
+  }
+  $("chapKicker").textContent = "02 · " + n.courseLabel + " · Chapter";
+  $("chapTitle").textContent = n.title;
+  var w = wordsOf(n.content), dg = countDiagrams(n.content), im = countImages(n.content), links = sourceLinks(n.content);
+
+  contentEl.innerHTML = renderMarkdown(n.content);
+  var h1 = contentEl.querySelector("h1"); if (h1) h1.remove();
+  contentEl.scrollTop = 0;
+  contentEl.classList.remove("chapter-enter"); void contentEl.offsetWidth; contentEl.classList.add("chapter-enter");
+  enhanceContent(); buildToc();
+  requestAnimationFrame(updateReadbar);
+
+  if (typeof setReceiptLabels === "function") setReceiptLabels(NOTES_RECEIPT_LABELS);
+  $("stWords").innerHTML = w.toLocaleString();
+  $("stRead").innerHTML = readMins(n.content) + "<small> min</small>";
+  $("stDiagrams").textContent = dg;
+  $("stImages").textContent = im;
+  $("stLinks").textContent = links.length;
+  $("stFile").textContent = n.file;
+  $("srcList").innerHTML = links.length
+    ? links.map(function(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\//,"")) + "</a>"; }).join("")
+    : '<span class="empty-note">No source links in this chapter.</span>';
+
+  var idx = NOTES.indexOf(n);
+  var prev = NOTES[idx - 1], next = NOTES[idx + 1];
+  $("prevTitle").textContent = prev ? shortTitle(prev) : "First chapter";
+  $("nextTitle").textContent = next ? shortTitle(next) : "Last chapter";
+  $("prevBtn").title = prev ? prev.title : "";
+  $("nextBtn").title = next ? next.title : "";
+  $("prevBtn").disabled = !prev; $("nextBtn").disabled = !next;
+  if ($("mPrevBtn")) $("mPrevBtn").disabled = !prev;
+  if ($("mNextBtn")) $("mNextBtn").disabled = !next;
+
+  setTabTitle();
+  renderNav();
+  if (scrollTop){
+    if (window.innerWidth <= 1020){
+      $("indexPanel").classList.remove("open");
+      var docsMain = document.querySelector("main.layout");
+      if (docsMain){ var dTop = $("chapterPanel").getBoundingClientRect().top - docsMain.getBoundingClientRect().top; docsMain.scrollTo({ top: docsMain.scrollTop + dTop - 8 }); }
+      contentEl.scrollTop = 0;
+    } else {
+      contentEl.scrollTop = 0;
+    }
+  }
+  updateReadbar();
+}
+
+function gotoPrev(){ var p = NOTES[NOTES.indexOf(current)-1]; if (p) selectNote(p.id, true); }
+function gotoNext(){ var p = NOTES[NOTES.indexOf(current)+1]; if (p) selectNote(p.id, true); }
+$("prevBtn").addEventListener("click", gotoPrev);
+$("nextBtn").addEventListener("click", gotoNext);
+if ($("mPrevBtn")) $("mPrevBtn").addEventListener("click", gotoPrev);
+if ($("mNextBtn")) $("mNextBtn").addEventListener("click", gotoNext);
+function toggleIndex(){
+  var p = $("indexPanel"); if (!p) return;
+  p.classList.toggle("open");
+  if (p.classList.contains("open")){
+    var mm = document.querySelector("main.layout");
+    if (mm){ var dd = p.getBoundingClientRect().top - mm.getBoundingClientRect().top; mm.scrollTo({ top: mm.scrollTop + dd - 8, behavior:"smooth" }); }
+  }
+}
+document.querySelectorAll(".indexToggleBtn").forEach(function(b){ b.addEventListener("click", toggleIndex); });
+
+/* ---------- inspector controls ---------- */
+$("copyBtn").addEventListener("click", function(){
+  if (!current) return;
+  var doneCopy = function(){ toast("Markdown copied to clipboard ✓"); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(current.content).then(doneCopy, function(){ toast("Copy failed — use Download .md"); });
+  } else toast("Clipboard unavailable — use Download .md");
+});
+$("downloadBtn").addEventListener("click", function(){
+  if (!current) return;
+  var blob = new Blob([current.content], { type:"text/markdown;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = current.file;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  toast("Downloaded " + current.file);
+});
+$("printBtn").addEventListener("click", function(){ window.print(); });
+
+/* ---------- table-of-contents scrollspy ---------- */
+function updateReadbar(){
+  var maxScroll = contentEl.scrollHeight - contentEl.clientHeight;
+  var pct = maxScroll > 0 ? Math.round((contentEl.scrollTop / maxScroll) * 100) : 0;
+  var fill = $("chapProgFill"); if (fill) fill.style.width = pct + "%";
+  var knob = $("chapProgKnob"); if (knob) knob.style.left = pct + "%";
+  var pctEl = $("chapProgPct"); if (pctEl) pctEl.textContent = pct + "%";
+  var base = contentEl.getBoundingClientRect().top + 130, currentId = null;
+  tocEntries.forEach(function(t){ if (t.el.getBoundingClientRect().top <= base) currentId = t.id; });
+  document.querySelectorAll("#tocList a").forEach(function(a){
+    a.classList.toggle("on", a.getAttribute("data-toc") === currentId);
+  });
+}
+var ticking = false;
+window.addEventListener("scroll", function(){
+  if (!ticking){ ticking = true; requestAnimationFrame(function(){ updateReadbar(); ticking = false; }); }
+}, { passive:true });
+contentEl.addEventListener("scroll", function(){ updateReadbar(); }, { passive:true });
+
+/* Wheel over the frozen header (or anywhere in the chapter panel outside the
+   scrolling content box) still scrolls the chapter — no dead zones. */
+$("chapterPanel").addEventListener("wheel", function(e){
+  if (e.target.closest && e.target.closest("#content")) return;
+  var dy = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+  contentEl.scrollTop += dy;
+  e.preventDefault();
+}, { passive:false });
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", function(e){
+  var tag = (e.target && e.target.tagName) || "";
+  var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); $("search").focus(); $("search").select(); return; }
+  if (typing) return;
+  if (document.body.classList.contains("home-mode")) return;
+  if (document.body.classList.contains("gym-mode")) return;
+  if (e.key === "/"){ e.preventDefault(); $("search").focus(); }
+  if (e.key === "ArrowRight"){ var nx = NOTES[NOTES.indexOf(current)+1]; if (nx) selectNote(nx.id, true); }
+  if (e.key === "ArrowLeft"){ var pv = NOTES[NOTES.indexOf(current)-1]; if (pv) selectNote(pv.id, true); }
+  if (e.key === "ArrowDown"){ contentEl.scrollTop += 90; e.preventDefault(); }
+  if (e.key === "ArrowUp"){ contentEl.scrollTop -= 90; e.preventDefault(); }
+  if (e.key === "PageDown" || e.key === " "){
+    if (!e.target.closest("button,a")){ contentEl.scrollTop += contentEl.clientHeight * 0.85; e.preventDefault(); }
+  }
+  if (e.key === "PageUp"){ contentEl.scrollTop -= contentEl.clientHeight * 0.85; e.preventDefault(); }
+  if (e.key === "Home"){ contentEl.scrollTop = 0; e.preventDefault(); }
+  if (e.key === "End"){ contentEl.scrollTop = contentEl.scrollHeight; e.preventDefault(); }
+});
+
+/* ---------- home: course picker ---------- */
+function showHome(){
+  document.body.classList.add("home-mode");
+  try { history.replaceState(null, "", "#/"); } catch(e){}
+  window.scrollTo(0, 0);
+  setTabTitle();
+}
+function showApp(){ document.body.classList.remove("home-mode"); }
+function buildHome(){
+  var grid = $("courseGrid"); if (!grid) return;
+  grid.innerHTML = COURSES.map(function(c, i){
+    var items = NOTES.filter(function(n){ return n.course === c.id; });
+    var dg = items.reduce(function(a,n){ return a + countDiagrams(n.content); }, 0);
+    var im = items.reduce(function(a,n){ return a + countImages(n.content); }, 0);
+    return '<button type="button" class="course-card" data-course="' + c.id + '">' +
+      '<span class="cc-top"><span class="cc-num">COURSE ' + String(i+1).padStart(2,"0") + '</span>' +
+      '<span class="cc-count">' + items.length + ' CHAPTERS</span></span>' +
+      '<span class="cc-name">' + esc(c.label) + '</span>' +
+      '<span class="cc-tag">' + esc(c.tagline || "") + '</span>' +
+      '<span class="cc-stats"><span class="badge lime">' + dg + ' DIAGRAMS</span>' +
+      '<span class="badge yellow">' + im + ' OFFICIAL IMAGES</span></span>' +
+      '<span class="cc-go">ENTER COURSE →</span></button>';
+  }).join("");
+  grid.querySelectorAll(".course-card").forEach(function(b){
+    b.addEventListener("click", function(){
+      var cid = b.getAttribute("data-course");
+      activeCourse = cid;
+      showApp();
+      var first = NOTES.filter(function(n){ return n.course === cid; })[0];
+      if (first) selectNote(first.id, true);
+    });
+  });
+}
+["logoHome","brandHome"].forEach(function(id){ var el = $(id); if (el) el.addEventListener("click", showHome); });
+window.addEventListener("hashchange", function(){
+  var hh = "";
+  try { hh = decodeURIComponent((location.hash || "").replace(/^#\//, "")); } catch(e){}
+  if (hh === "gym"){ showGym({ mode:"due" }); }
+  else if (hh && byId[hh]){ showApp(); selectNote(hh, false); }
+  else if (!hh){ showHome(); }
+});
+
+/* ---------- Recall Gym (retrieval practice + spacing + feedback) ---------- */
+var CARDS = DATA.cards || [];
+var GYM_KEY = "hf-gym-v1", gymState = {};
+try { gymState = JSON.parse(localStorage.getItem(GYM_KEY) || "{}") || {}; } catch(e){ gymState = {}; }
+function saveGym(){ try { localStorage.setItem(GYM_KEY, JSON.stringify(gymState)); } catch(e){} }
+function shuffleArr(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function dueCards(courseId){
+  return CARDS.filter(function(c){
+    var s = gymState[c.id];
+    return (!s || !s.due || s.due <= Date.now()) && (!courseId || courseId === "ALL" || c.course === courseId);
+  });
+}
+function updateGymPill(){
+  var el = $("gymDueCount");
+  if (el){ var n = dueCards("ALL").length; el.textContent = n ? ("· " + n + " DUE") : ""; }
+}
+var gym = null;
+function showGym(opts){
+  document.body.classList.remove("home-mode");
+  document.body.classList.add("gym-mode");
+  try { history.replaceState(null, "", "#/gym"); } catch(e){}
+  startGym(opts || { mode:"due" });
+  var gv = $("gymView"); if (gv) gv.scrollTop = 0;
+  /* Preload the Whisper model in the background so the first SPEAK is instant. */
+  setTimeout(function(){ getASRPipe(null).catch(function(){}); }, 1200);
+}
+function closeGym(){
+  document.body.classList.remove("gym-mode");
+  if (gym && gym.returnHome){ showHome(); }
+  else { showApp(); if (current) selectNote(current.id, false); }
+}
+function startGym(opts){
+  var pool = [], label = "Due today";
+  if (opts.noteId){
+    pool = shuffleArr(CARDS.filter(function(c){ return c.noteId === opts.noteId; }).slice());
+    label = "This chapter";
+  } else if (opts.mode === "practice"){
+    pool = shuffleArr(CARDS.filter(function(c){ return !opts.course || opts.course === "ALL" || c.course === opts.course; }).slice()).slice(0, 10);
+    label = "Practice set";
+  } else {
+    pool = shuffleArr(dueCards(opts.course).slice()).slice(0, 12);
+    label = "Due today";
+  }
+  gym = { queue:pool, idx:0, revealed:false, conf:"", stats:{again:0,hard:0,good:0,easy:0}, confLog:[], requeued:{}, returnHome:!!opts.returnHome, label:label };
+  if (!pool.length){ renderGymEmpty(opts); return; }
+  renderGymCard();
+}
+function renderGymEmpty(opts){
+  $("gymBody").innerHTML =
+    '<div class="gym-empty"><div class="big">All caught up!</div>' +
+    '<p style="color:var(--muted)">No cards are due right now. Spaced repetition works best when reviews are spread over days — come back tomorrow, or run a random practice set now.</p>' +
+    '<button class="gym-reveal" id="gymPracticeBtn" type="button">PRACTICE RANDOM 10 →</button></div>';
+  $("gymPracticeBtn").addEventListener("click", function(){
+    startGym({ mode:"practice", course: opts.course || "ALL", returnHome: gym ? gym.returnHome : false });
+  });
+}
+/* --- Gym speech-to-text: Whisper tiny.en via transformers.js (on-device) --- */
+var sttPromise = null, asrPipe = null, micRec = null, micStarting = false;
+function loadSTTLib(){
+  if (sttPromise) return sttPromise;
+  sttPromise = new Promise(function(resolve, reject){
+    if (window.Transformers) { resolve(window.Transformers); return; }
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js";
+    s.onload = function(){ resolve(window.Transformers); };
+    s.onerror = function(){ reject(new Error("transformers.js CDN failed to load")); };
+    document.head.appendChild(s);
+  });
+  return sttPromise;
+}
+function getASRPipe(onStatus){
+  return loadSTTLib().then(function(T){
+    if (asrPipe) return asrPipe;
+    if (onStatus) onStatus("Loading Whisper tiny model (≈40MB, one time, cached by your browser)…");
+    return T.pipeline("automatic-speech-recognition", "Xenova/whisper-tiny.en").then(function(p){ asrPipe = p; return p; });
+  });
+}
+function cleanupRec(){
+  micStarting = false;
+  if (!micRec) return;
+  try { clearInterval(micRec.timer); } catch(e){}
+  try { micRec.stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+  micRec = null;
+}
+function to16kMono(audioBuffer){
+  if (audioBuffer.sampleRate === 16000) return Promise.resolve(audioBuffer.getChannelData(0));
+  var len = Math.ceil(audioBuffer.duration * 16000);
+  var off = new OfflineAudioContext(1, len, 16000);
+  var src = off.createBufferSource();
+  src.buffer = audioBuffer; src.connect(off.destination); src.start();
+  return off.startRendering().then(function(buf){ return buf.getChannelData(0); });
+}
+function toggleMic(){
+  if (micRec){ stopAndTranscribe(); return; }
+  if (micStarting) return;
+  micStarting = true;
+  var btn = $("gymMicBtn"), status = $("gymMicStatus"), ta = $("gymAnswer");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    status.textContent = "🎙 Microphone API unavailable here — open this page via http://localhost or HTTPS, then allow mic access.";
+    return;
+  }
+  if (status) status.textContent = "🎙 Requesting microphone…";
+  navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+    micStarting = false;
+    if (!document.getElementById("gymMicBtn") || btn !== document.getElementById("gymMicBtn")){
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      return;
+    }
+    var chunks = [];
+    var recorder;
+    var mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].filter(function(m){ return window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
+    try { recorder = mime ? new MediaRecorder(stream, { mimeType:mime }) : new MediaRecorder(stream); } catch(e){ status.textContent = "🎙 Recording not supported in this browser."; stream.getTracks().forEach(function(t){ t.stop(); }); return; }
+    recorder.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.start();
+    var startedAt = Date.now();
+    var timer = setInterval(function(){
+      var el = $("gymMicStatus");
+      if (el) el.textContent = "🔴 Recording… " + Math.round((Date.now() - startedAt) / 1000) + "s — speak your answer, then tap STOP";
+    }, 250);
+    micRec = { stream:stream, recorder:recorder, chunks:chunks, timer:timer };
+    if (btn){ btn.classList.add("rec"); btn.textContent = "■ STOP"; }
+    if (status) status.textContent = "🔴 Recording… 0s — speak your answer, then tap STOP";
+    /* Warm the (cached) model in parallel while the user speaks. */
+    getASRPipe(function(m){ var el = $("gymMicStatus"); if (el && micRec) el.textContent = "🔴 " + m; }).catch(function(){});
+  }).catch(function(err){
+    micStarting = false;
+    if (status) status.textContent = "🎙 Mic permission failed: " + err.message + " — allow microphone access for this site, then try again.";
+  });
+}
+function stopAndTranscribe(){
+  var btn = $("gymMicBtn"), status = $("gymMicStatus"), ta = $("gymAnswer");
+  var rec = micRec;
+  if (!rec) return;
+  micRec = null;
+  clearInterval(rec.timer);
+  if (btn){ btn.classList.remove("rec"); btn.textContent = "🎙 SPEAK YOUR ANSWER"; }
+  var stopped = new Promise(function(res){ rec.recorder.onstop = res; });
+  try { rec.recorder.stop(); } catch(e){}
+  rec.stream.getTracks().forEach(function(t){ t.stop(); });
+  if (status) status.textContent = "Transcribing on-device with Whisper tiny…";
+  stopped.then(function(){
+    if (!rec.chunks.length || !rec.chunks.some(function(ch){ return ch && ch.size > 0; })){
+      if (status) status.textContent = "No audio captured — recording was too short. Tap SPEAK, talk for a moment, then STOP.";
+      return Promise.reject(new Error("empty-recording"));
+    }
+    var blob = new Blob(rec.chunks, { type: rec.recorder.mimeType || (rec.chunks[0] && rec.chunks[0].type) || "audio/webm" });
+    return blob.arrayBuffer();
+  }).then(function(ab){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = new AC();
+    return ctx.decodeAudioData(ab).then(function(buf){ ctx.close(); return buf; });
+  }).then(function(buf){
+    return to16kMono(buf);
+  }).then(function(float32){
+    return getASRPipe(null).then(function(pipe){ return pipe(float32); });
+  }).then(function(out){
+    var text = (out && out.text || "").trim();
+    if (ta){
+      ta.value = ((ta.value || "").trim() ? ta.value.trim() + " " : "") + text;
+      ta.focus();
+    }
+    if (status) status.textContent = text ? "✓ Transcribed — fix any errors, then rate confidence + Reveal." : "No speech detected — try again closer to the mic.";
+  }).catch(function(err){
+    if (err && err.message === "empty-recording") return;
+    if (status) status.textContent = "🎙 Transcription failed (" + err.message + "). Check connection for the one-time model download, then retry.";
+  });
+}
+
+function renderGymCard(){
+  var c = gym.queue[gym.idx];
+  if (!c){ renderGymSummary(); return; }
+  gym.revealed = false; gym.conf = "";
+  cleanupRec();
+  setTabTitle();
+  var st = gymState[c.id];
+  var status = !st || !st.seen ? "NEW" : "REVIEW";
+  var typeLabel = { recap:"60-SECOND BLURT", concept:"CONCEPT", trap:"TRAP CHECK" }[c.type] || c.type.toUpperCase();
+  $("gymBody").innerHTML =
+    '<div class="gym-meta"><span class="badge course"><b>●</b> ' + esc(courseLabel[c.course] || c.course) + '</span>' +
+    '<span class="badge yellow">' + typeLabel + '</span>' +
+    '<span class="badge lime">CARD ' + (gym.idx + 1) + ' / ' + gym.queue.length + '</span>' +
+    '<span class="badge orange">' + status + '</span>' +
+    '<span class="badge">' + esc(c.noteTitle || "") + '</span></div>' +
+    '<div class="gym-q">' + esc(c.front).replace(/\n/g, "<br>") + '</div>' +
+    '<div id="gymAsk">' +
+      '<textarea class="gym-ta" id="gymAnswer" placeholder="Type your answer from memory… (free recall beats rereading)" aria-label="Your recalled answer"></textarea>' +
+      '<div class="mic-row"><button type="button" class="conf-btn mic-btn" id="gymMicBtn">🎙 SPEAK YOUR ANSWER</button>' +
+      '<span class="mic-status" id="gymMicStatus">Whisper tiny · runs 100% in your browser · first use downloads ≈40MB once (English)</span></div>' +
+      '<div class="conf-label">Confidence — before you peek</div>' +
+      '<div class="conf-row">' +
+        '<button type="button" class="conf-btn" data-conf="guess">Guessing</button>' +
+        '<button type="button" class="conf-btn" data-conf="unsure">Not sure</button>' +
+        '<button type="button" class="conf-btn" data-conf="gotit">Got it</button>' +
+      '</div>' +
+      '<button class="gym-reveal" id="gymRevealBtn" type="button">REVEAL ANSWER ↓</button>' +
+    '</div>' +
+    '<div id="gymBackWrap" style="display:none"></div>' +
+    '<p class="gym-hint">Ctrl+Enter = reveal · keys 1–4 grade after reveal · Again ≈ tomorrow · Hard ≈ 2 days · Good ≈ 1 week · Easy ≈ 3 weeks</p>';
+  $("gymBody").querySelectorAll(".conf-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      gym.conf = b.getAttribute("data-conf");
+      $("gymBody").querySelectorAll(".conf-btn").forEach(function(x){ x.classList.toggle("on", x === b); });
+    });
+  });
+  $("gymRevealBtn").addEventListener("click", revealGym);
+  var mb = $("gymMicBtn"); if (mb) mb.addEventListener("click", toggleMic);
+  var ta = $("gymAnswer"); if (ta) ta.focus();
+}
+function revealGym(){
+  if (!gym || gym.revealed) return;
+  gym.revealed = true;
+  var c = gym.queue[gym.idx];
+  var typed = ($("gymAnswer").value || "").trim();
+  $("gymAsk").style.display = "none";
+  var wrap = $("gymBackWrap");
+  wrap.style.display = "block";
+  wrap.innerHTML =
+    (typed ? '<div class="gym-your-answer"><b>You wrote:</b> ' + esc(typed) + "</div>" : "") +
+    '<div class="gym-back">' + esc(c.back).replace(/\n/g, "<br>") + "</div>" +
+    '<div class="grade-row">' +
+      '<button type="button" class="grade-btn g-again" data-grade="again">Again<small>forgot · 1 day</small></button>' +
+      '<button type="button" class="grade-btn g-hard" data-grade="hard">Hard<small>partial · ~2 days</small></button>' +
+      '<button type="button" class="grade-btn g-good" data-grade="good">Good<small>recalled · ~1 week</small></button>' +
+      '<button type="button" class="grade-btn g-easy" data-grade="easy">Easy<small>too easy · 3+ weeks</small></button>' +
+    "</div>";
+  wrap.querySelectorAll(".grade-btn").forEach(function(b){
+    b.addEventListener("click", function(){ gradeCard(b.getAttribute("data-grade")); });
+  });
+}
+function gradeCard(g){
+  var c = gym.queue[gym.idx]; if (!c) return;
+  var st = gymState[c.id] || { due:0, reps:0, seen:0 };
+  st.seen = (st.seen || 0) + 1;
+  var base = [1, 3, 7, 21, 45];
+  var idxB = Math.min(st.reps || 0, 4);
+  if (g === "again"){
+    st.reps = 0;
+    st.due = Date.now() + 864e5;
+    if (!gym.requeued[c.id]){ gym.requeued[c.id] = 1; gym.queue.push(c); }
+  } else {
+    var days = g === "hard" ? Math.max(1, Math.round(base[idxB] * 0.6))
+             : g === "easy" ? Math.round(base[idxB] * 1.7) + 2
+             : base[idxB];
+    st.reps = (st.reps || 0) + 1;
+    st.due = Date.now() + days * 864e5;
+  }
+  st.last = g;
+  gymState[c.id] = st;
+  saveGym();
+  gym.stats[g] = (gym.stats[g] || 0) + 1;
+  gym.confLog.push({ conf:gym.conf, grade:g });
+  gym.idx++;
+  updateGymPill();
+  if (gym.idx >= gym.queue.length) renderGymSummary(); else renderGymCard();
+}
+function renderGymSummary(){
+  var s = gym.stats, total = s.again + s.hard + s.good + s.easy;
+  var acc = total ? Math.round(((s.good + s.easy) / total) * 100) : 0;
+  var confident = gym.confLog.filter(function(x){ return x.conf === "gotit"; });
+  var confRight = confident.filter(function(x){ return x.grade === "good" || x.grade === "easy"; }).length;
+  var calText = confident.length
+    ? "Calibration: when you said “Got it”, you were right " + Math.round((confRight / confident.length) * 100) + "% of the time (" + confident.length + " cards)."
+    : "Next time, tap a confidence button before revealing — calibrating “feels known” vs actually known is where the learning signal lives.";
+  $("gymBody").innerHTML =
+    '<div class="gym-empty"><div class="big">Session complete 🏋</div>' +
+    '<p style="color:var(--muted)">' + esc(gym.label) + " · " + calText + "</p></div>" +
+    '<div class="gym-summary">' +
+      '<div class="gym-sum"><div class="v">' + total + '</div><div class="k">CARDS DONE</div></div>' +
+      '<div class="gym-sum"><div class="v">' + acc + '%</div><div class="k">ACCURACY (GOOD+EASY)</div></div>' +
+      '<div class="gym-sum"><div class="v">' + s.again + '</div><div class="k">AGAIN — BACK TOMORROW</div></div>' +
+      '<div class="gym-sum"><div class="v">' + s.easy + '</div><div class="k">EASY — LONG REST</div></div>' +
+    "</div>" +
+    '<div class="grade-row">' +
+      '<button type="button" class="grade-btn g-good" id="gymMoreBtn">Train more<small>next due set</small></button>' +
+      '<button type="button" class="grade-btn" id="gymDoneBtn">Back to notes<small>keep reading</small></button>' +
+    "</div>";
+  $("gymMoreBtn").addEventListener("click", function(){ startGym({ mode:"due", returnHome: gym.returnHome }); });
+  $("gymDoneBtn").addEventListener("click", closeGym);
+}
+document.addEventListener("keydown", function(e){
+  if (!document.body.classList.contains("gym-mode") || !gym) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ if (!gym.revealed){ e.preventDefault(); revealGym(); } return; }
+  if (!gym.revealed) return;
+  var tag = (e.target && e.target.tagName) || "";
+  if (tag === "TEXTAREA" || tag === "INPUT") return;
+  var map = { "1":"again", "2":"hard", "3":"good", "4":"easy" };
+  if (map[e.key]) gradeCard(map[e.key]);
+});
+if ($("gymBtn")) $("gymBtn").addEventListener("click", function(){
+  showGym({ mode:"due", returnHome: document.body.classList.contains("home-mode") });
+});
+if ($("homeTrainBtn")) $("homeTrainBtn").addEventListener("click", function(){
+  showGym({ mode:"due", returnHome:true });
+});
+if ($("gymChapterBtn")) $("gymChapterBtn").addEventListener("click", function(){
+  if (current) showGym({ noteId: current.id });
+});
+if ($("gymCloseBtn")) $("gymCloseBtn").addEventListener("click", closeGym);
+
+/* ---------- Notes / Interview / Resources modes ---------- */
+var INTERVIEW_ALL = DATA.interview || {};
+var RESOURCES_ALL = DATA.resources || {};
+var viewMode = "notes", currentInterview = null, intRevealed = false;
+var NOTES_RECEIPT_LABELS = ["WORDS","READ TIME","DIAGRAMS","IMAGES","SOURCE LINKS","FILE"];
+function intList(){ return INTERVIEW_ALL[activeCourse] || []; }
+function setReceiptLabels(labels){
+  var ks = document.querySelectorAll(".receipt .k");
+  labels.forEach(function(t, i){ if (ks[i]) ks[i].textContent = t; });
+}
+function setMode(mode){
+  viewMode = mode;
+  document.body.dataset.viewMode = mode;
+  document.querySelectorAll(".seg-tab").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mode") === mode); });
+  $("sideTitle").textContent = courseLabel[activeCourse] || "Courses";
+  var ic = $("intCount"); if (ic) ic.textContent = intList().length ? "(" + intList().length + ")" : "";
+  if (mode === "notes"){
+    renderNav();
+    if (current){ var prevTop = contentEl.scrollTop; selectNote(current.id, false); contentEl.scrollTop = prevTop; }
+  } else if (mode === "interview"){
+    renderInterviewList();
+    if (currentInterview == null || currentInterview >= intList().length) currentInterview = 0;
+    renderInterviewCurrent();
+  } else if (mode === "resources"){
+    renderResources();
+  }
+  setTabTitle();
+}
+function setReceiptInterview(){
+  var L = intList(), it = L[currentInterview];
+  setReceiptLabels(["QUESTIONS","IN THIS CHAPTER","CURRENT","TYPE","MODE","FILE"]);
+  $("stWords").textContent = L.length;
+  $("stRead").textContent = it ? L.filter(function(x){ return x.noteId === it.noteId; }).length : 0;
+  $("stDiagrams").textContent = it ? ("#" + (currentInterview + 1)) : "—";
+  $("stImages").textContent = it ? (it.type || "concept") : "—";
+  $("stLinks").textContent = "REVEAL ↓";
+  $("stFile").textContent = "interview/" + activeCourse + ".json";
+}
+function renderInterviewList(){
+  var full = intList();
+  var filtered = full.filter(function(it){
+    return !query || (it.q + " " + it.a + " " + (it.chapterTitle || "")).toLowerCase().indexOf(query) >= 0;
+  });
+  var html = "";
+  NOTES.forEach(function(n){
+    if (n.course !== activeCourse) return;
+    var items = filtered.filter(function(it){ return it.noteId === n.id; });
+    if (!items.length) return;
+    html += '<div class="side-course" style="margin-top:10px"><span class="gname">' + esc(n.title) + '</span><span class="gcount">' + items.length + '</span></div><div class="gitems">';
+    items.forEach(function(it){
+      var gi = full.indexOf(it);
+      var on = gi === currentInterview ? " on" : "";
+      html += '<button type="button" class="gitem' + on + '" data-int="' + gi + '"><span class="num">Q' + (gi + 1) + '</span><span class="ttl">' + esc(it.q.replace(/\s+/g, " ").slice(0, 84)) + "</span></button>";
+    });
+    html += "</div>";
+  });
+  $("interviewList").innerHTML = html || '<div class="empty-note">No interview questions match.</div>';
+  $("interviewList").querySelectorAll(".gitem").forEach(function(b){
+    b.addEventListener("click", function(){ selectInterview(parseInt(b.getAttribute("data-int"), 10)); });
+  });
+  var act = $("interviewList").querySelector(".gitem.on");
+  if (act) scrollPanelTo($("indexPanel"), act);
+}
+function selectInterview(i){
+  var L = intList();
+  if (i < 0 || i >= L.length) return;
+  currentInterview = i;
+  renderInterviewCurrent();
+}
+function renderInterviewCurrent(){
+  var L = intList(), it = L[currentInterview], view = $("interviewView");
+  if (!it){
+    view.innerHTML = '<div class="gym-empty"><div class="big">No interview questions yet</div><p style="color:var(--muted)">This course deck is being prepared.</p></div>';
+    setReceiptInterview();
+    return;
+  }
+  intRevealed = false;
+  view.innerHTML =
+    '<div class="gym-meta"><span class="badge course"><b>●</b> ' + esc(courseLabel[activeCourse] || activeCourse) + '</span>' +
+    '<span class="badge yellow">' + esc((it.type || "concept").toUpperCase()) + '</span>' +
+    '<span class="badge lime">Q ' + (currentInterview + 1) + ' / ' + L.length + '</span>' +
+    '<span class="badge">' + esc(it.chapterTitle || "") + '</span></div>' +
+    '<div class="int-q">' + esc(it.q).replace(/\n/g, "<br>") + '</div>' +
+    '<button class="gym-reveal" id="intRevealBtn" type="button">REVEAL ANSWER ↓</button>' +
+    '<div id="intAnswer" class="gym-back" style="display:none">' + esc(it.a).replace(/\n/g, "<br>") + '</div>' +
+    '<div class="grade-row">' +
+      '<button type="button" class="grade-btn" id="intVisitBtn">📖 Visit concept<small>open the chapter in Notes</small></button>' +
+      '<button type="button" class="grade-btn g-hard" id="intPrevBtn">← Prev Q<small>previous question</small></button>' +
+      '<button type="button" class="grade-btn g-good" id="intNextBtn">Next Q →<small>keep going</small></button>' +
+    '</div>' +
+    '<p class="gym-hint">Think first, then reveal — retrieval beats rereading. Explain WHY, not just what.</p>';
+  $("intRevealBtn").addEventListener("click", function(){
+    intRevealed = !intRevealed;
+    $("intAnswer").style.display = intRevealed ? "block" : "none";
+    this.textContent = intRevealed ? "HIDE ANSWER ↑" : "REVEAL ANSWER ↓";
+  });
+  $("intVisitBtn").addEventListener("click", function(){
+    setMode("notes");
+    if (byId[it.noteId]) selectNote(it.noteId, true);
+  });
+  $("intPrevBtn").addEventListener("click", function(){ selectInterview(currentInterview - 1); });
+  $("intNextBtn").addEventListener("click", function(){ selectInterview(currentInterview + 1); });
+  $("intPrevBtn").disabled = currentInterview <= 0;
+  $("intNextBtn").disabled = currentInterview >= L.length - 1;
+  view.scrollTop = 0;
+  renderInterviewList();
+  setReceiptInterview();
+  setTabTitle();
+}
+function setReceiptResources(res){
+  setReceiptLabels(["RESOURCES","CHAPTERS","OFFICIAL","PROJECTS","SOURCES","FILE"]);
+  $("stWords").textContent = res.length;
+  $("stRead").textContent = NOTES.filter(function(n){ return n.course === activeCourse; }).length;
+  $("stDiagrams").textContent = res.filter(function(r){ return r.kind === "official"; }).length;
+  $("stImages").textContent = res.filter(function(r){ return r.kind === "project"; }).length;
+  $("stLinks").textContent = res.filter(function(r){ return r.kind === "source"; }).length;
+  $("stFile").textContent = "bundle: resources";
+}
+function renderResources(){
+  var res = RESOURCES_ALL[activeCourse] || [];
+  var official = res.filter(function(r){ return r.kind === "official"; });
+  var projects = res.filter(function(r){ return r.kind === "project"; });
+  var sources = res.filter(function(r){ return r.kind === "source"; });
+  function linkHtml(r){
+    return '<a class="res-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.label) + "</a>";
+  }
+  var html = '<h3 class="res-h" id="resOfficial">Official course &amp; code</h3>';
+  html += official.length ? official.map(linkHtml).join("") : '<div class="empty-note">—</div>';
+  if (projects.length){
+    html += '<h3 class="res-h" id="resProjects">Project briefs (in this repo)</h3>' + projects.map(linkHtml).join("");
+  }
+  html += '<h3 class="res-h" id="resSources">Chapter sources</h3>';
+  NOTES.forEach(function(n){
+    if (n.course !== activeCourse) return;
+    var ss = sources.filter(function(s){ return s.noteId === n.id; });
+    if (!ss.length) return;
+    html += '<div class="res-chapter side-course"><span class="gname">' + esc(n.title) + '</span>' +
+      '<button type="button" class="chip res-visit" data-note="' + esc(n.id) + '">OPEN CHAPTER →</button></div>' +
+      ss.map(linkHtml).join("");
+  });
+  $("resourcesView").innerHTML = html;
+  $("resourcesView").querySelectorAll(".res-visit").forEach(function(b){
+    b.addEventListener("click", function(){ setMode("notes"); selectNote(b.getAttribute("data-note"), true); });
+  });
+  var anchors = [["resOfficial","Official course & code"],["resProjects","Project briefs"],["resSources","Chapter sources"]]
+    .filter(function(p){ return document.getElementById(p[0]); });
+  $("resourcesNav").innerHTML = '<div class="side-course"><span class="gname">Sections</span></div><div class="gitems">' +
+    anchors.map(function(p){ return '<button type="button" class="gitem" data-anchor="' + p[0] + '"><span class="num">→</span><span class="ttl">' + p[1] + "</span></button>"; }).join("") + "</div>";
+  $("resourcesNav").querySelectorAll("[data-anchor]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var el = document.getElementById(b.getAttribute("data-anchor")), rv = $("resourcesView");
+      if (!el || !rv) return;
+      var d = el.getBoundingClientRect().top - rv.getBoundingClientRect().top;
+      rv.scrollTo({ top: rv.scrollTop + d - 10, behavior:"smooth" });
+    });
+  });
+  setReceiptResources(res);
+}
+document.querySelectorAll(".seg-tab").forEach(function(b){
+  b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
+});
+
+/* ---------- dynamic browser-tab title ---------- */
+function setTabTitle(){
+  var base = "AI Engineering Notes Lab";
+  try {
+    if (document.body.classList.contains("gym-mode")){ document.title = "Recall Gym · " + base; return; }
+    if (document.body.classList.contains("home-mode")){ document.title = base + " — Pick a Course"; return; }
+    var course = courseLabel[activeCourse] || "";
+    if (viewMode === "interview"){
+      document.title = (currentInterview != null ? ("Interview Q" + (currentInterview + 1) + "/" + intList().length + " · ") : "Interview · ") + course + " · " + base;
+    } else if (viewMode === "resources"){
+      document.title = "Resources · " + course + " · " + base;
+    } else if (current){
+      document.title = current.title + " · " + base;
+    } else {
+      document.title = base;
+    }
+  } catch(e){}
+}
+
+/* ---------- boot ---------- */
+buildHome();
+var startId = null;
+try {
+  var h = decodeURIComponent((location.hash || "").replace(/^#\//, ""));
+  if (h && byId[h]) startId = h;
+} catch(e){}
+if (h === "gym"){ showGym({ mode:"due" }); }
+else if (startId){ showApp(); selectNote(startId, false); }
+else { showHome(); selectNote(NOTES[0].id, false); }
+updateGymPill();
+var firstSel = navList.querySelector(".gitem.on");
+if (firstSel) scrollPanelTo($("indexPanel"), firstSel);
+})();
+</script>
+</body>
+</html>

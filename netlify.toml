@@ -1,0 +1,11 @@
+# AI Engineering Notes Lab — Netlify static deploy config.
+# This folder is a fully static site (no build step): index.html + assets/notes-data.js.
+# Regenerate it locally with:  python tools/build_notes_data.py
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
