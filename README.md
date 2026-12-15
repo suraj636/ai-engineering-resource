@@ -6,6 +6,16 @@ Interactive revision lab for AI engineering — built to make mastery stick, not
 
 **10 courses · 93 chapters · 367 official figures · 895 Recall Gym cards · 1,730 interview questions**
 
+## Screenshots
+
+| Home picker | Chapter view |
+|---|---|
+| ![Course picker](docs/screenshots/home.png) | ![Chapter view with notes, diagrams and formulas](docs/screenshots/chapter.png) |
+
+| Recall Gym |
+|---|
+| ![Recall Gym](docs/screenshots/gym.png) |
+
 ## What's inside
 
 | Course | Chapters | Content |
@@ -41,10 +51,6 @@ After editing any note, regenerate the frontend bundle:
 ```bash
 python tools/build_notes_data.py
 ```
-
-## Deploy (Netlify)
-
-This repo root **is** the deployed site (`index.html` + `assets/notes-data.js` + `netlify.toml`), live at **https://ai-enginering-resource.netlify.app/**. In Netlify: **Publish directory:** `.` (repo root), **Build command:** *(empty)* — every push redeploys automatically.
 
 ## Learn any new topic
 
