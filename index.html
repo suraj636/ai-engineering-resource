@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
 :root{
   --paper:#FBF5E9; --card:#FFFDF6; --ink:#16130F; --orange:#FF4A1C; --orange-d:#E23A0E;
@@ -442,6 +443,10 @@ body[data-view-mode="resources"] .toc-ctl,body[data-view-mode="resources"] .src-
 .int-prog-clip{position:absolute;inset:0;border-radius:999px;overflow:hidden}
 .int-prog i{display:block;height:100%;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--orange),var(--yellow) 55%,var(--lime));animation:progstripes 1s linear infinite}
 
+/* ---------- KaTeX math rendering ---------- */
+#content .katex,#interviewView .katex,#gymBody .katex{font-size:1.06em}
+#content .katex-display,#interviewView .katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 2px}
+
 .loading{padding:60px 20px;text-align:center;font-family:"Space Mono",monospace;font-weight:700}
 .loading .spin{font-size:44px;display:inline-block;animation:rot 1s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -666,6 +671,8 @@ main.layout>*{min-width:0}
 <script src="assets/notes-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -798,7 +805,21 @@ if (hasMermaid){
 
 function renderMarkdown(md){
   if (!hasMarked) return '<pre class="mermaid-fallback">' + esc(md) + "</pre>";
-  return marked.parse(md);
+  /* Normalize LaTeX delimiters so they survive the markdown parser, then KaTeX renders them. */
+  var prepared = md.replace(/\\\[/g, "$$").replace(/\\\]/g, "$$").replace(/\\\(/g, "$").replace(/\\\)/g, "$");
+  return marked.parse(prepared);
+}
+function renderMath(el){
+  if (!window.renderMathInElement || !el) return;
+  try {
+    window.renderMathInElement(el, {
+      delimiters: [
+        { left:"$$", right:"$$", display:true },
+        { left:"$", right:"$", display:false }
+      ],
+      throwOnError:false
+    });
+  } catch(e){}
 }
 
 var tocEntries = [];
@@ -862,7 +883,7 @@ function selectNote(id, scrollTop){
   var h1 = contentEl.querySelector("h1"); if (h1) h1.remove();
   contentEl.scrollTop = 0;
   contentEl.classList.remove("chapter-enter"); void contentEl.offsetWidth; contentEl.classList.add("chapter-enter");
-  enhanceContent(); buildToc();
+  enhanceContent(); renderMath(contentEl); buildToc();
   requestAnimationFrame(updateReadbar);
 
   if (typeof setReceiptLabels === "function") setReceiptLabels(NOTES_RECEIPT_LABELS);
@@ -1252,6 +1273,7 @@ function revealGym(){
       '<button type="button" class="grade-btn g-good" data-grade="good">Good<small>recalled · ~1 week</small></button>' +
       '<button type="button" class="grade-btn g-easy" data-grade="easy">Easy<small>too easy · 3+ weeks</small></button>' +
     "</div>";
+  renderMath(wrap);
   wrap.querySelectorAll(".grade-btn").forEach(function(b){
     b.addEventListener("click", function(){ gradeCard(b.getAttribute("data-grade")); });
   });
@@ -1434,6 +1456,7 @@ function renderInterviewCurrent(){
   $("intNextBtn").addEventListener("click", function(){ selectInterview(currentInterview + 1); });
   $("intPrevBtn").disabled = currentInterview <= 0;
   $("intNextBtn").disabled = currentInterview >= L.length - 1;
+  renderMath(view);
   view.scrollTop = 0;
   renderInterviewList();
   setReceiptInterview();
