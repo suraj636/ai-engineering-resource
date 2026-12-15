@@ -430,6 +430,18 @@ body[data-view-mode="resources"] .toc-ctl,body[data-view-mode="resources"] .src-
 .res-visit{margin-left:8px;font-family:"Space Mono",monospace;font-size:10px;font-weight:700}
 @media (min-width:1021px){ body[data-view-mode="interview"] #interviewView,body[data-view-mode="resources"] #resourcesView{scrollbar-width:none} }
 
+/* ---------- Interview viewer visuals ---------- */
+#stFile{overflow-wrap:anywhere;word-break:break-all;text-align:right;font-size:11.5px;line-height:1.4}
+.int-answer{position:relative}
+.int-line{display:flex;gap:10px;margin:7px 0;line-height:1.55}
+.int-line::before{content:"▸";color:var(--orange);font-weight:900;flex:0 0 auto}
+.int-verdict{display:inline-block;font-family:"Space Mono",monospace;font-weight:700;font-size:11px;letter-spacing:1px;border:2.5px solid var(--ink);border-radius:8px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink);transform:rotate(-2deg);margin-bottom:10px}
+.int-verdict.v-false{background:var(--orange);color:#fff}
+.int-verdict.v-true{background:var(--lime)}
+.int-prog{height:12px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:2px 2px 0 var(--ink);margin:2px 0 6px;position:relative}
+.int-prog-clip{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+.int-prog i{display:block;height:100%;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--orange),var(--yellow) 55%,var(--lime));animation:progstripes 1s linear infinite}
+
 .loading{padding:60px 20px;text-align:center;font-family:"Space Mono",monospace;font-weight:700}
 .loading .spin{font-size:44px;display:inline-block;animation:rot 1s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -1355,7 +1367,7 @@ function setReceiptInterview(){
   $("stRead").textContent = it ? L.filter(function(x){ return x.noteId === it.noteId; }).length : 0;
   $("stDiagrams").textContent = it ? ("#" + (currentInterview + 1)) : "—";
   $("stImages").textContent = it ? (it.type || "concept") : "—";
-  $("stLinks").textContent = "REVEAL ↓";
+  $("stLinks").textContent = "VISIBLE";
   $("stFile").textContent = "interview/" + activeCourse + ".json";
 }
 function renderInterviewList(){
@@ -1397,25 +1409,29 @@ function renderInterviewCurrent(){
     return;
   }
   intRevealed = false;
+  var typeIcon = ({why:"💡",how:"⚙️",compare:"⚖️",scenario:"🎯",pitfall:"⚠️",calculate:"🔢",concept:"📌"})[it.type] || "📌";
+  var ansLines = String(it.a || "").split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+  var verdict = "";
+  if (ansLines.length){
+    var vm = ansLines[0].match(/^(TRUE|FALSE)\b[—-]*/i);
+    if (vm){ verdict = vm[1].toUpperCase(); ansLines[0] = ansLines[0].slice(vm[0].length).trim(); }
+  }
+  var verdictHtml = verdict ? '<span class="int-verdict ' + (verdict === "FALSE" ? "v-false" : "v-true") + '">' + verdict + "</span>" : "";
+  var linesHtml = ansLines.map(function(l){ return '<div class="int-line">' + esc(l) + "</div>"; }).join("");
   view.innerHTML =
     '<div class="gym-meta"><span class="badge course"><b>●</b> ' + esc(courseLabel[activeCourse] || activeCourse) + '</span>' +
-    '<span class="badge yellow">' + esc((it.type || "concept").toUpperCase()) + '</span>' +
+    '<span class="badge yellow">' + typeIcon + " " + esc((it.type || "concept").toUpperCase()) + '</span>' +
     '<span class="badge lime">Q ' + (currentInterview + 1) + ' / ' + L.length + '</span>' +
     '<span class="badge">' + esc(it.chapterTitle || "") + '</span></div>' +
     '<div class="int-q">' + esc(it.q).replace(/\n/g, "<br>") + '</div>' +
-    '<button class="gym-reveal" id="intRevealBtn" type="button">REVEAL ANSWER ↓</button>' +
-    '<div id="intAnswer" class="gym-back" style="display:none">' + esc(it.a).replace(/\n/g, "<br>") + '</div>' +
+    '<div class="int-prog"><div class="int-prog-clip"><i style="width:' + Math.round(((currentInterview + 1) / L.length) * 100) + '%"></i></div></div>' +
+    '<div class="gym-back int-answer">' + verdictHtml + linesHtml + '</div>' +
     '<div class="grade-row">' +
       '<button type="button" class="grade-btn" id="intVisitBtn">📖 Visit concept<small>open the chapter in Notes</small></button>' +
       '<button type="button" class="grade-btn g-hard" id="intPrevBtn">← Prev Q<small>previous question</small></button>' +
       '<button type="button" class="grade-btn g-good" id="intNextBtn">Next Q →<small>keep going</small></button>' +
     '</div>' +
-    '<p class="gym-hint">Think first, then reveal — retrieval beats rereading. Explain WHY, not just what.</p>';
-  $("intRevealBtn").addEventListener("click", function(){
-    intRevealed = !intRevealed;
-    $("intAnswer").style.display = intRevealed ? "block" : "none";
-    this.textContent = intRevealed ? "HIDE ANSWER ↑" : "REVEAL ANSWER ↓";
-  });
+    '<p class="gym-hint">Cover the answer, say yours aloud from memory, then check — retrieval beats rereading. Explain WHY, not just what.</p>';
   $("intVisitBtn").addEventListener("click", function(){
     setMode("notes");
     if (byId[it.noteId]) selectNote(it.noteId, true);
